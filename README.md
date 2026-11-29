@@ -12,7 +12,12 @@ npm run lint && npm run build
 
 ## Configure
 Profile and social data live in `src/config/site.ts` and `src/config/profile.ts`. To add a project status, tech stack or links, fill the optional fields on the project; they only render when set.
-To enable GitHub, set `GITHUB_USERNAME` (and optionally `GITHUB_TOKEN`). Until then the GitHub link and section are hidden.
+To enable GitHub, set `GITHUB_USERNAME` (and optionally `GITHUB_TOKEN`). Until then the GitHub link is hidden.
+
+## Structure
+Every section has its own URL: `/about`, `/now`, `/focus`, `/lab`, `/projects`, `/news`, `/technology`, `/principles` and `/contact`. Navigation, footer links, the command palette and the sitemap all read from `src/config/navigation.ts`, so adding a section there wires it up everywhere.
+
+The WhatsApp widget lives in `src/components/WhatsAppWidget.tsx`. Its invitation copy and quick-reply intents are local to that file; the phone number comes from `site.whatsapp`.
 
 ## Add a news post
 Create a Markdown file in `content/news/`. The filename becomes the URL, so `content/news/first-ship.md` is published at `/news/first-ship`.
@@ -41,7 +46,7 @@ Posts are sorted by `date` (newest first). Files starting with `_` are ignored; 
 ## Deploy to Vercel
 1. Push this folder to a GitHub repository.
 2. In Vercel: Add New, Project, import the repo (framework is detected as Next.js).
-3. Add `GITHUB_USERNAME` under Environment Variables if you want the GitHub section, then Deploy.
+3. Add `GITHUB_USERNAME` under Environment Variables if you want the GitHub link, then Deploy.
 4. Project Settings, Domains: add `ybhavmv.in` and `www.ybhavmv.in`, then set the DNS records Vercel shows at your domain registrar.
 "# ybhavmv" 
 "# zawdx" 

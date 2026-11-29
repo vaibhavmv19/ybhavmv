@@ -93,7 +93,7 @@ export default function Pathfinder() {
       </div>
 
       <div className="mt-5 overflow-x-auto">
-        <div className="grid min-w-[520px] gap-px border border-line bg-line" style={{ gridTemplateColumns: `repeat(${C}, minmax(0, 1fr))` }}>
+        <div className="grid min-w-[320px] gap-px border border-line bg-line sm:min-w-[520px]" style={{ gridTemplateColumns: `repeat(${C}, minmax(0, 1fr))` }}>
           {Array.from({ length: R * C }, (_, i) => {
             const cls = i === start ? "bg-accent" : i === end ? "bg-white" : walls[i] ? "bg-neutral-600" : pathSet.has(i) ? "bg-neutral-200" : visited.has(i) ? "bg-accent/30" : "bg-panel";
             return (

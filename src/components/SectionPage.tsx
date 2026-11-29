@@ -19,7 +19,7 @@ export default function SectionPage({ href, children }: { href: string; children
       <header className="mt-10 grid gap-6 border-b border-line pb-12 md:grid-cols-[13rem_1fr] md:gap-12 md:pb-16">
         <p aria-hidden className="font-serif text-6xl italic leading-none text-neutral-800 md:pt-2">{section.number}</p>
         <div>
-          <h1 className="font-serif text-6xl leading-[0.88] tracking-tight text-white md:text-8xl">{section.title}</h1>
+          <h1 className="break-words font-serif text-[clamp(3rem,10vw,6rem)] leading-[0.9] tracking-tight text-white">{section.title}</h1>
           <p className="mt-6 max-w-2xl text-lg leading-relaxed text-neutral-400">{section.description}</p>
         </div>
       </header>

@@ -93,6 +93,11 @@ export const sections: SectionMeta[] = [
 
 export const navLinks = sections.filter((section) => section.nav).map(({ href, label }) => ({ href, label }));
 
+// The mobile header stays short: four destinations are enough above the fold.
+export const mobileNavLinks = navLinks.filter(({ href }) =>
+  ["/about", "/projects", "/news", "/contact"].includes(href),
+);
+
 export function getSection(href: string) {
   return sections.find((section) => section.href === href);
 }

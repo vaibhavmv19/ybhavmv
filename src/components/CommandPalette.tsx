@@ -1,7 +1,7 @@
 "use client";
 import { ArrowUpRight, Check, Copy, Search } from "lucide-react";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { usePathname, useRouter } from "next/navigation";
+import { useRouter } from "next/navigation";
 
 type Link = { label: string; href: string };
 type Group = "Sections" | "Connect" | "Actions";
@@ -25,7 +25,6 @@ function host(href: string) {
 }
 
 export default function CommandPalette({ sections, socials, email }: { sections: Link[]; socials: Link[]; email: string }) {
-  const pathname = usePathname();
   const router = useRouter();
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -106,13 +105,10 @@ export default function CommandPalette({ sections, socials, email }: { sections:
       return;
     }
     if (!entry.href) return;
-    const href = pathname === "/" && entry.href.startsWith("/#") ? entry.href.slice(1) : entry.href;
-    if (href.startsWith("#")) {
-      window.setTimeout(() => document.querySelector(href)?.scrollIntoView({ behavior: "smooth" }), 0);
-    } else if (href.startsWith("/")) {
-      router.push(href);
+    if (entry.href.startsWith("/")) {
+      router.push(entry.href);
     } else {
-      window.open(href, "_blank", "noopener,noreferrer");
+      window.open(entry.href, "_blank", "noopener,noreferrer");
     }
   };
 

@@ -16,7 +16,8 @@ export const sections: SectionMeta[] = [
     title: "About",
     number: "01",
     blurb: "Founder, engineer, builder.",
-    description: "A founder and engineer who builds with AI — the short version of who I am and how I work.",
+    description:
+      "Vaibhav M.V. is the founder and CEO of ZAWDX — an engineer and AI builder working on AI, software, automation and entrepreneurship.",
     nav: true,
   },
   {

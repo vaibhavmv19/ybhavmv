@@ -13,7 +13,7 @@ export default function AboutPage() {
       <div className="grid gap-14 lg:grid-cols-[1fr_19rem] lg:gap-20">
         <div>
           <p className="max-w-3xl font-serif text-4xl leading-[1.05] text-neutral-100 md:text-6xl">
-            I am a founder and engineer who builds with AI.
+            I&apos;m Vaibhav M.V., founder and CEO of ZAWDX — an engineer who builds with AI.
           </p>
           <div className="mt-10 max-w-xl space-y-5 text-lg leading-relaxed text-neutral-400">
             <p>
@@ -21,8 +21,8 @@ export default function AboutPage() {
               projects, not by waiting until something is perfect.
             </p>
             <p>
-              Right now most of my time goes into ZAWDX — building, shipping, and learning in public. The rest goes
-              into experiments with agents, interfaces and tools that remove busywork.
+              As founder and CEO, most of my time goes into ZAWDX — building, shipping, and learning in public. The
+              rest goes into experiments with agents, interfaces and tools that remove busywork.
             </p>
           </div>
 
@@ -46,6 +46,7 @@ export default function AboutPage() {
           <p className="text-[11px] uppercase tracking-[0.2em] text-neutral-500">Quick facts</p>
           <dl className="mt-6 divide-y divide-line border-y border-line">
             {[
+              { label: "Role", value: "Founder & CEO, ZAWDX" },
               { label: "Based in", value: "India" },
               { label: "Currently", value: "Building ZAWDX" },
               { label: "Focus", value: "AI, product, automation" },
@@ -78,6 +79,14 @@ export default function AboutPage() {
               </li>
             ))}
           </ul>
+          <a
+            href={site.zawdx}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="mt-6 inline-flex items-center gap-1.5 text-sm text-neutral-400 transition-colors hover:text-white"
+          >
+            ZAWDX on LinkedIn <ArrowUpRight size={14} />
+          </a>
         </aside>
       </div>
     </SectionPage>

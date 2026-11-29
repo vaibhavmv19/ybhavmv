@@ -1,14 +1,37 @@
 // Single source of truth for profile data. Edit here only.
 export const site = {
   name: "Vaibhav M.V.",
-  title: "Founder · Engineer · AI Builder",
+  title: "Founder & CEO, ZAWDX",
   url: "https://ybhavmv.in",
   description:
-    "Vaibhav M.V. is a founder, engineer and AI builder working on ZAWDX.",
+    "Vaibhav M.V. is the founder and CEO of ZAWDX — an engineer and AI builder working on AI, software engineering and automation.",
   email: "vaibhavmv2008@gmail.com",
   instagram: "https://www.instagram.com/ybhavmv/",
   linkedin: "https://www.linkedin.com/in/vaibhav-m-v-887a1230b/",
   whatsapp: "https://wa.me/919663671910", // +91 9663671910
+  zawdx: "https://www.linkedin.com/company/zawdx-hq",
+  keywords: [
+    "Vaibhav M.V.",
+    "Vaibhav MV",
+    "Vaibhav M V",
+    "Vaibhav M.V. ZAWDX",
+    "Vaibhav MV ZAWDX",
+    "Vaibhav M.V. CEO",
+    "Vaibhav M.V. founder",
+    "ZAWDX CEO",
+    "ZAWDX founder",
+    "CEO of ZAWDX",
+    "Founder and CEO of ZAWDX",
+    "who is the CEO of ZAWDX",
+    "ZAWDX leadership",
+    "ZAWDX India",
+    "ybhavmv",
+    "ybhavmv.in",
+    "AI builder",
+    "software engineer",
+    "automation",
+    "entrepreneur",
+  ],
   // Set GITHUB_USERNAME in .env.local / Vercel to enable the GitHub link and activity section.
   githubUsername: process.env.GITHUB_USERNAME ?? "",
 };

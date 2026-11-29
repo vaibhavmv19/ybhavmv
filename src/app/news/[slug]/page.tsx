@@ -46,7 +46,16 @@ export default async function PostPage({ params }: { params: Promise<{ slug: str
             description: post.summary,
             datePublished: post.date,
             dateModified: post.date,
-            author: { "@type": "Person", name: site.name, url: site.url },
+            author: {
+              "@type": "Person",
+              name: site.name,
+              url: site.url,
+              jobTitle: "Founder & CEO",
+              worksFor: { "@type": "Organization", name: "ZAWDX", url: site.zawdx },
+            },
+            publisher: { "@type": "Person", name: site.name, url: site.url },
+            isPartOf: { "@type": "WebSite", name: site.name, url: site.url },
+            inLanguage: "en",
             mainEntityOfPage: `${site.url}/news/${post.slug}`,
           }),
         }}

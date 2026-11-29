@@ -16,17 +16,43 @@ export default function Home() {
 
   return (
     <main id="top">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "ProfilePage",
+            "@id": `${site.url}/#profile`,
+            url: site.url,
+            name: `${site.name} — Founder & CEO of ZAWDX`,
+            isPartOf: { "@id": `${site.url}/#website` },
+            mainEntity: { "@id": `${site.url}/#person` },
+            about: { "@id": `${site.url}/#person` },
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="relative overflow-hidden">
         <div className="absolute inset-0" style={{ maskImage: fade, WebkitMaskImage: fade }}>
           <HeroGrid />
         </div>
         <div className="relative mx-auto flex min-h-[92vh] max-w-6xl flex-col justify-end px-6 pb-14 pt-28">
-          <div className="mb-auto flex items-center justify-between gap-4 text-[10px] uppercase tracking-[0.2em] text-neutral-500 sm:gap-6 sm:text-[11px]">
-            <span className="inline-flex items-center gap-2 whitespace-nowrap">
-              <span className="h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
-              Building ZAWDX
-            </span>
-            <span className="whitespace-nowrap">Portfolio / {new Date().getFullYear()}</span>
+          <div className="mb-auto">
+            <div className="meta-enter flex items-center justify-between gap-4 text-[10px] uppercase tracking-[0.2em] text-neutral-500 sm:gap-6 sm:text-[11px]">
+              <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                <span className="relative flex h-1.5 w-1.5" aria-hidden>
+                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60 [animation-duration:2.8s]" />
+                  <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+                </span>
+                <span className="meta-shimmer">Building ZAWDX</span>
+              </span>
+              <span className="whitespace-nowrap">
+                Portfolio <span className="meta-slash text-accent">/</span>{" "}
+                <span className="meta-shimmer meta-shimmer-slow">{new Date().getFullYear()}</span>
+              </span>
+            </div>
+            <div className="relative mt-3 h-px overflow-hidden bg-line" aria-hidden>
+              <span className="meta-glint absolute inset-y-0 left-0 w-[28%] bg-gradient-to-r from-transparent via-accent/80 to-transparent" />
+            </div>
           </div>
           <Reveal>
             <h1 className="font-serif text-[clamp(4.5rem,18vw,14rem)] leading-[0.82] tracking-tight text-white">
@@ -75,7 +101,7 @@ export default function Home() {
             <p className="text-[11px] uppercase tracking-[0.2em] text-neutral-500">01 / About</p>
             <div>
               <p className="max-w-3xl font-serif text-4xl leading-[1.05] text-white md:text-6xl">
-                I am a founder and engineer who builds with AI.
+                I&apos;m the founder and CEO of ZAWDX, building with AI.
               </p>
               <div className="mt-8 flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
                 <p className="max-w-xl text-lg leading-relaxed text-neutral-400">

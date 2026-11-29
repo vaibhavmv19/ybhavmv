@@ -65,7 +65,7 @@ export default function Nav({ name, links, mobileLinks }: { name: string; links:
           <button
             type="button"
             onClick={openPalette}
-            aria-label="Open command menu"
+            aria-label={`Search — open command menu (${mod} K)`}
             className="hidden items-center gap-2 rounded border border-line px-3 py-1.5 text-xs text-neutral-400 transition-colors hover:border-neutral-500 hover:text-white lg:inline-flex"
           >
             <Search size={14} />

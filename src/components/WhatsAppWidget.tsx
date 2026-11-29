@@ -187,7 +187,7 @@ export default function WhatsAppWidget() {
         ref={triggerRef}
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
-        aria-label={open ? "Close WhatsApp chat" : "Chat on WhatsApp"}
+        aria-label={open ? "Close WhatsApp chat" : "let's yap on WhatsApp"}
         aria-expanded={open}
         aria-controls={open ? "whatsapp-panel" : undefined}
         className={`relative flex h-14 items-center justify-center rounded-full bg-[#25D366] text-[#062b16] shadow-lg shadow-black/30 transition-all duration-200 hover:scale-[1.03] ${

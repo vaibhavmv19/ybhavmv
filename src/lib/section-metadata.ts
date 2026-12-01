@@ -10,7 +10,7 @@ export function sectionMetadata(href: string): Metadata {
   return {
     title,
     description: section.description,
-    alternates: { canonical: href },
+    alternates: { canonical: href, types: { "application/rss+xml": "/news/rss.xml" } },
     openGraph: {
       type: "website",
       url: `${site.url}${href}`,

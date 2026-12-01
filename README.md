@@ -20,7 +20,16 @@ Every section has its own URL: `/about`, `/now`, `/focus`, `/lab`, `/projects`, 
 The WhatsApp widget lives in `src/components/WhatsAppWidget.tsx`. Its invitation copy and quick-reply intents are local to that file; the phone number comes from `site.whatsapp`.
 
 ## Search visibility
-Titles, descriptions and keywords live in `src/config/site.ts` and `src/app/layout.tsx`. The root layout emits Person, Organization (ZAWDX) and WebSite JSON-LD; the homepage adds ProfilePage, and each news post adds BlogPosting. `src/app/robots.ts` points crawlers at `src/app/sitemap.ts`. To verify the domain in Google Search Console, set `GOOGLE_SITE_VERIFICATION` (see `.env.example`).
+Titles, descriptions and keywords live in `src/config/site.ts` and `src/app/layout.tsx`. The root layout emits Person, Organization (ZAWDX) and WebSite JSON-LD; the homepage adds ProfilePage, and each news post adds BlogPosting. `src/app/robots.ts` points crawlers at `src/app/sitemap.ts`, `/news/rss.xml` is an RSS feed, and `/llms.txt` is a plain-text profile for AI crawlers.
+
+To verify the domain, set `GOOGLE_SITE_VERIFICATION` and/or `BING_SITE_VERIFICATION` (see `.env.example`). After a production deploy, `npm run indexnow` submits every sitemap URL to IndexNow (Bing, Yandex and partners). Google does not use IndexNow; submit `https://ybhavmv.in/sitemap.xml` in Google Search Console instead.
+
+### Get indexed faster
+1. Verify `ybhavmv.in` in Google Search Console (DNS TXT is the most durable method) and submit the sitemap.
+2. Use URL Inspection → Request indexing for `/`, `/about`, `/projects` and each news post.
+3. Add `https://ybhavmv.in` to your LinkedIn profile and ZAWDX company page, GitHub profile, Instagram bio and X bio.
+4. Publish a news post when something ships, then share the link on LinkedIn.
+5. Recheck `site:ybhavmv.in` weekly. A new domain usually takes days to weeks to appear.
 
 ## Add a news post
 Create a Markdown file in `content/news/`. The filename becomes the URL, so `content/news/first-ship.md` is published at `/news/first-ship`.

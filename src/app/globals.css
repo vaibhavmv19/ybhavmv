@@ -17,18 +17,39 @@ body::before {
 @keyframes meta-slash { 0%, 100% { opacity: 0.5; } 50% { opacity: 1; } }
 .meta-enter { animation: meta-enter 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
 .meta-shimmer {
-  background-image: linear-gradient(100deg, #8f8f8f 0%, #8f8f8f 40%, #ffffff 50%, #8f8f8f 60%, #8f8f8f 100%);
+  background-image: linear-gradient(100deg, #a3a3a3 0%, #a3a3a3 40%, #ffffff 50%, #a3a3a3 60%, #a3a3a3 100%);
   background-size: 250% 100%;
   background-clip: text;
   -webkit-background-clip: text;
   color: transparent;
-  animation: meta-shimmer 8s linear infinite;
+  animation: meta-shimmer 6s linear infinite;
 }
-.meta-shimmer-slow { animation-duration: 12s; animation-delay: 1.4s; }
-.meta-glint { animation: meta-glint 9s ease-in-out infinite; }
+.meta-shimmer-slow { animation-duration: 9s; animation-delay: 1s; }
+.meta-glint { animation: meta-glint 6s ease-in-out infinite; }
 .meta-slash { animation: meta-slash 3.6s ease-in-out infinite; }
 @supports not ((background-clip: text) or (-webkit-background-clip: text)) {
-  .meta-shimmer { background: none; color: #8f8f8f; }
+  .meta-shimmer { background: none; color: #a3a3a3; }
+}
+
+/* Sticky header: a crimson signal travelling along the top edge, plus a sheen on the wordmark. */
+@keyframes nav-beam { from { background-position: 220% 0; } to { background-position: -120% 0; } }
+@keyframes nav-logo { from { background-position: 190% 50%; } to { background-position: -90% 50%; } }
+.nav-beam {
+  background-image: linear-gradient(90deg, #272727 0%, #272727 30%, #b3262e 45%, #f05a64 50%, #b3262e 55%, #272727 70%, #272727 100%);
+  background-size: 220% 100%;
+  animation: nav-beam 5s linear infinite;
+  filter: drop-shadow(0 0 3px rgba(240, 90, 100, 0.4));
+}
+.nav-logo {
+  background-image: linear-gradient(100deg, #ffffff 0%, #ffffff 38%, #e0555e 50%, #ffffff 62%, #ffffff 100%);
+  background-size: 250% 100%;
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  animation: nav-logo 7s linear infinite;
+}
+@supports not ((background-clip: text) or (-webkit-background-clip: text)) {
+  .nav-logo { background: none; color: #ffffff; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }

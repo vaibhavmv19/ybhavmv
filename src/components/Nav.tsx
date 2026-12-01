@@ -39,8 +39,15 @@ export default function Nav({ name, links, mobileLinks }: { name: string; links:
 
   return (
     <header className="sticky top-0 z-40 border-b border-line bg-ink/90 backdrop-blur">
+      <span aria-hidden className="nav-beam pointer-events-none absolute inset-x-0 top-0 h-0.5" />
       <nav aria-label="Primary" className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-6 px-6">
-        <Link href="/" className="shrink-0 font-serif text-xl text-white">{name}</Link>
+        <Link href="/" className="flex shrink-0 items-center gap-2 font-serif text-xl text-white">
+          <span className="nav-logo">{name}</span>
+          <span aria-hidden className="relative flex h-1.5 w-1.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-70 [animation-duration:2.4s]" />
+            <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-accent" />
+          </span>
+        </Link>
         <ul className="hidden gap-3 text-sm md:flex lg:gap-4">
           {links.map((link) => {
             const current = isActive(link.href);

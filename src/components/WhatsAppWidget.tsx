@@ -16,6 +16,12 @@ function WhatsAppIcon({ size = 22 }: { size?: number }) {
 const intents = ["a project", "a collaboration", "an opportunity"] as const;
 type Intent = (typeof intents)[number];
 
+const intentMessages: Record<Intent, string> = {
+  "a project": "Hi Vaibhav! I have a project in mind and would love to discuss it with you.",
+  "a collaboration": "Hi Vaibhav! I'm interested in collaborating with you. I'd love to discuss the details.",
+  "an opportunity": "Hi Vaibhav! I have an opportunity I'd like to discuss with you.",
+};
+
 const invitation =
   "Hello! Have a project, collaboration or opportunity in mind? I’d love to hear about it.";
 
@@ -79,7 +85,7 @@ export default function WhatsAppWidget() {
 
   const prefilled = encodeURIComponent(
     intent
-      ? `Hi Vaibhav! I have ${intent} in mind. I’d love to hear more.`
+      ? intentMessages[intent]
       : "Hi Vaibhav! I have a project, collaboration or opportunity in mind.",
   );
   const whatsappHref = `${site.whatsapp}?text=${prefilled}`;
@@ -187,20 +193,17 @@ export default function WhatsAppWidget() {
         ref={triggerRef}
         type="button"
         onClick={() => (open ? close() : setOpen(true))}
-        aria-label={open ? "Close WhatsApp chat" : "let's yap on WhatsApp"}
+        aria-label={open ? "Close WhatsApp chat" : "Chat on WhatsApp"}
         aria-expanded={open}
         aria-controls={open ? "whatsapp-panel" : undefined}
-        className={`relative flex h-14 items-center justify-center rounded-full bg-[#25D366] text-[#062b16] shadow-lg shadow-black/30 transition-all duration-200 hover:scale-[1.03] ${
-          open ? "w-14" : "w-14 md:w-auto md:gap-2.5 md:pl-4 md:pr-5"
-        }`}
+        className="relative flex h-14 w-14 items-center justify-center rounded-full bg-[#25D366] text-[#062b16] shadow-lg shadow-black/30 transition-all duration-200 hover:scale-[1.03]"
       >
         {open ? (
           <X size={24} />
         ) : (
           <>
             <WhatsAppIcon size={28} />
-            <span className="hidden text-sm font-semibold md:block">{"let's yap"}</span>
-            <span className="absolute right-0 top-0 flex h-3.5 w-3.5 md:right-1 md:top-1" aria-hidden>
+            <span className="absolute right-0 top-0 flex h-3.5 w-3.5" aria-hidden>
               <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent opacity-60" />
               <span className="relative inline-flex h-3.5 w-3.5 rounded-full border-2 border-ink bg-accent" />
             </span>
